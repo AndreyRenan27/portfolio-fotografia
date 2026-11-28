@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portfólio de Fotografia | Dark Moss</title>
+    
+    <!-- Link para o arquivo CSS de estilos -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Fundo Atmosférico com Efeito Parallax Dinâmico -->
+    <div class="ambient-background" id="ambient-bg">
+        <div class="ambient-background-image"></div>
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <!-- Cabeçalho Principal -->
+    <header>
+        <h1>Meu Portfólio</h1>
+        <p>Histórias contadas através das lentes</p>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main>
+        <div id="gallery-grid" class="gallery-grid">
+            <p class="loading-text">Carregando fotografias...</p>
+        </div>
+    </main>
+
+    <!-- Modal de História (Aparece ao clicar em uma foto) -->
+    <div id="story-modal" class="modal hidden">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-container">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-content">
+                <div class="modal-image-wrapper">
+                    <img id="modal-img" src="" alt="">
+                </div>
+                <div class="modal-body">
+                    <span id="modal-location" class="modal-tag"></span>
+                    <h2 id="modal-title"></h2>
+                    <p id="modal-story" class="modal-story-text"></p>
+                    
+                    <div class="modal-details">
+                        <div class="detail-item">
+                            <strong>Câmera:</strong> <span id="modal-camera"></span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Data:</strong> <span id="modal-date"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Principal -->
+    <script src="js/main.js"></script>
+</body>
+</html>

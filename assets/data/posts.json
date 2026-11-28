@@ -1,0 +1,68 @@
+[
+  {
+    "id": "1",
+    "titulo": "Luz do Anoitecer na Praia",
+    "legenda": "Registrado durante o pôr do sol na costa. A iluminação natural trouxe nuances douradas perfeitas.",
+    "historia": "Fiquei esperando por cerca de duas horas no alto das falésias até que as nuvens se abrissem exatamente na linha do horizonte. Quando os últimos raios de sol atingiram o mar, o contraste entre a água fria e o calor do céu criou um momento quase mágico. Essa foto captura o silêncio que antecede o anoitecer.",
+    "imagem": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000&auto=format&fit=crop",
+    "data": "2026-11-20",
+    "localizacao": "Praia da Pipa, RN",
+    "camera": "Sony α7 IV • 35mm f/1.8",
+    "likes": 142
+  },
+  {
+    "id": "2",
+    "titulo": "Arquitetura Urbana",
+    "legenda": "Linhas retas e sombras criando geometria no centro da cidade.",
+    "historia": "Caminhando pelo centro financeiro num domingo pela manhã, o contraste das estruturas de concreto e vidro sem o trânsito habitual revelou padrões geométricos fascinantes. A luz cortando os edifícios transformou a paisagem urbana em uma composição minimalista.",
+    "imagem": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000&auto=format&fit=crop",
+    "data": "2026-11-22",
+    "localizacao": "Avenida Paulista, SP",
+    "camera": "Fujifilm X-T4 • 23mm f/2.0",
+    "likes": 98
+  },
+  {
+    "id": "3",
+    "titulo": "Manhã na Floresta",
+    "legenda": "O silêncio das árvores ao amanhecer com a névoa baixando sobre a vegetação.",
+    "historia": "Cheguei ao parque às 5h30 da manhã. A névoa da madrugada ainda cobria os pinheiros mais altos. O som suave dos pássaros e a luz difusa filtrada pelas copas trouxeram uma sensação de paz indescritível que tentei imortalizar nesta cena.",
+    "imagem": "https://images.unsplash.com/photo-1448375240586-882707db888b?w=1000&auto=format&fit=crop",
+    "data": "2026-11-25",
+    "localizacao": "Serra da Mantiqueira, MG",
+    "camera": "Canon EOS R6 • 50mm f/1.4",
+    "likes": 215
+  },
+  {
+    "id": "4",
+    "titulo": "Solidão nas Montanhas",
+    "legenda": "A imensidão da cadeia de montanhas sob o céu nublado de outono.",
+    "historia": "Uma trilha íngreme de quatro horas que recompensou com esta vista panorâmica. O vale abaixo estava coberto por nuvens baixas, dando a impressão de estarmos acima do mundo.",
+    "imagem": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1000&auto=format&fit=crop",
+    "data": "2026-11-26",
+    "localizacao": "Cordilheira dos Andes",
+    "camera": "Sony α7R III • 24-70mm f/2.8",
+    "likes": 310
+  },
+  {
+    "id": "5",
+    "titulo": "Melancolia Neon da Noite",
+    "legenda": "Reflexos de chuva e luzes urbanas em uma rua movimentada.",
+    "historia": "A chuva fina de fim de tarde molhou o asfalto, transformando o chão em um espelho gigante para os letreiros luminosos da cidade. Esperei o momento exato em que um pedestre com guarda-chuva cruzasse o enquadramento.",
+    "imagem": "https://images.unsplash.com/photo-1514565131-fce0801e5785?w=1000&auto=format&fit=crop",
+    "data": "2026-11-27",
+    "localizacao": "Tokyo, Japão",
+    "camera": "Fujifilm X100V • 23mm f/2",
+    "likes": 489
+  },
+  {
+    "id": "6",
+    "titulo": "Abstrato do Oceano",
+    "legenda": "As texturas e espumas das ondas batendo contra os recifes costeiros.",
+    "historia": "Com uma lente teleobjetiva posicionada na areia, busquei isolar o movimento caótico e ao mesmo tempo harmonioso da água espumosa contra as pedras escuras.",
+    "imagem": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1000&auto=format&fit=crop",
+    "data": "2026-11-28",
+    "localizacao": "Fernando de Noronha, PE",
+    "camera": "Canon EOS 5D Mark IV • 70-200mm f/4",
+    "likes": 276
+  }
+]

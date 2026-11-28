@@ -1,0 +1,463 @@
+/* ==========================================================================
+   ESTILOS PRINCIPAIS - PORTFÓLIO DE FOTOGRAFIA
+   ESTÉTICA: Dark Moss + Glassmorphism Avançado
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. VARIÁVEIS GLOBAIS (:root) - PALETA DARK MOSS
+   -------------------------------------------------------------------------- */
+:root {
+    /* Paleta Principal - Dark Moss */
+    --color-deep-moss: #18251F;    /* 01 - Fundo principal (Verde-musgo profundo) */
+    --color-forest: #202F27;       /* 02 - Superfícies e seções */
+    --color-moss-green: #293A31;   /* 03 - Cards e elementos */
+    --color-sage-shadow: #394A40;  /* 04 - Bordas e efeito vidro */
+    --color-muted-sage: #89988A;   /* 05 - Detalhes e ícones */
+    --color-stone: #B7B9A8;        /* 06 - Textos secundários */
+    --color-soft-ivory: #E0E2D6;   /* 07 - Textos principais */
+
+    /* Mapeamento Semântico com Glassmorphism Intenso */
+    --bg-main: var(--color-deep-moss);
+    --bg-surface: rgba(32, 47, 39, 0.55);
+    
+    /* Vidro translúcido refinado para os cards e painéis */
+    --bg-card: rgba(41, 58, 49, 0.45);
+    --bg-glass-panel: rgba(32, 47, 39, 0.65);
+    
+    --border-glass: rgba(137, 152, 138, 0.25);    /* Borda sutil inspirada em Sage */
+    --border-glass-hover: rgba(137, 152, 138, 0.5);
+
+    --text-primary: var(--color-soft-ivory);
+    --text-secondary: var(--color-stone);
+    --accent-details: var(--color-muted-sage);
+
+    /* Tipografia */
+    --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-size-sm: 0.95rem;       /* ~15px */
+    --font-size-base: 1rem;        /* 16px */
+    --font-size-md: 1.25rem;       /* 20px */
+    --font-size-lg: 1.6rem;        /* ~25px */
+    --font-size-xl: 2.8rem;        /* ~45px */
+
+    /* Espaçamentos */
+    --spacing-xs: 0.5rem;          /* 8px */
+    --spacing-sm: 1rem;            /* 16px */
+    --spacing-md: 1.5rem;          /* 24px */
+    --spacing-lg: 2.5rem;          /* 40px */
+    --spacing-xl: 4rem;            /* 64px */
+
+    /* Efeitos de Vidro (Glassmorphism Forte) */
+    --radius-sm: 6px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --shadow-glass: 0 12px 40px 0 rgba(12, 20, 16, 0.5);
+    --blur-glass-strong: blur(20px);
+    --blur-glass-card: blur(16px);
+}
+
+/* --------------------------------------------------------------------------
+   1. RESET BÁSICO E CONFIGURAÇÃO GLOBAL
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Customização da Barra de Rolagem (Scrollbar) - Discreta e Charmosa */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-deep-moss);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-sage-shadow);
+    border-radius: 4px;
+    border: 2px solid var(--color-deep-moss);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-muted-sage);
+}
+
+/* Compatibilidade com Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-sage-shadow) var(--color-deep-moss);
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* --------------------------------------------------------------------------
+   1.1 FUNDO ATMOSFÉRICO DEGRADÊ COM PARALLAX
+   -------------------------------------------------------------------------- */
+.ambient-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    background: #0d1310; /* Fundo base sólido para performance */
+}
+
+.ambient-background-image {
+    position: absolute;
+    top: -10%;
+    left: 0;
+    width: 100%;
+    height: 120%;
+    background-image: url('../assets/images/forest-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    /* Sem blur pesado: apenas escurecida e com transparência refinada combinando com Dark Moss */
+    filter: brightness(0.25) contrast(1.05) saturate(0.8);
+    opacity: 0.35;
+    will-change: transform;
+}
+
+.ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    /* Blur reduzido significativamente: apenas para suavizar as bordas das cores */
+    filter: blur(25px); 
+    opacity: 0.15;
+    will-change: transform;
+}
+
+.orb-1 {
+    width: 55vw;
+    height: 55vw;
+    background: radial-gradient(circle, rgba(57, 74, 64, 0.45) 0%, rgba(32, 47, 39, 0.1) 70%);
+    top: -10%;
+    left: -10%;
+}
+
+.orb-2 {
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(41, 58, 49, 0.5) 0%, rgba(24, 37, 31, 0.05) 70%);
+    bottom: -20%;
+    right: -10%;
+}
+
+.orb-3 {
+    width: 45vw;
+    height: 45vw;
+    background: radial-gradient(circle, rgba(137, 152, 138, 0.2) 0%, transparent 70%);
+    top: 40%;
+    left: 30%;
+}
+
+/* --------------------------------------------------------------------------
+   2. CABEÇALHO (HEADER) - GLASSMORPHISM PURO
+   -------------------------------------------------------------------------- */
+header {
+    text-align: center;
+    padding: var(--spacing-xl) var(--spacing-sm) var(--spacing-lg);
+    background: var(--bg-surface);
+    backdrop-filter: var(--blur-glass-strong);
+    -webkit-backdrop-filter: var(--blur-glass-strong);
+    border-bottom: 1px solid var(--border-glass);
+}
+
+header h1 {
+    font-size: var(--font-size-xl);
+    color: var(--text-primary);
+    letter-spacing: 3px;
+    font-weight: 300;
+    margin-bottom: var(--spacing-xs);
+}
+
+header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   3. CONTAINER DA GALERIA
+   -------------------------------------------------------------------------- */
+main {
+    max-width: 1200px;
+    margin: var(--spacing-lg) auto;
+    padding: 0 var(--spacing-sm);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.loading-text {
+    text-align: center;
+    color: var(--text-secondary);
+    grid-column: 1 / -1;
+    padding: var(--spacing-lg);
+    font-size: 1.1rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. CARD DA FOTO (FUSÃO SUAVE COM DEGRADÊ)
+   -------------------------------------------------------------------------- */
+.photo-card {
+    background-color: var(--color-forest);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-glass);
+    cursor: pointer;
+}
+
+.photo-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--border-glass-hover);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo-card:hover img {
+    transform: scale(1.04);
+}
+
+.photo-info {
+    position: relative;
+    padding: 1.5rem;
+    background-color: var(--color-forest);
+    /* Degradê suave na parte superior do bloco de texto para fundir com a foto */
+    background-image: linear-gradient(
+        to bottom,
+        rgba(24, 37, 31, 0.75) 0%,
+        var(--color-forest) 40%
+    );
+}
+
+.photo-title {
+    font-size: var(--font-size-md);
+    font-weight: 400;
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+}
+
+.photo-caption {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 300;
+}
+
+.card-hint {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--accent-details);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.photo-card:hover .card-hint {
+    color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   5. MODAL DE HISTÓRIA (GLASSMORPHISM PREMIUM + DEGRADÊ VERTICAL)
+   -------------------------------------------------------------------------- */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-sm);
+    opacity: 1;
+    visibility: visible;
+    transition: var(--transition-smooth);
+}
+
+.modal.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 24, 20, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.modal-container {
+    position: relative;
+    background: rgba(32, 47, 39, 0.95);
+    backdrop-filter: var(--blur-glass-strong);
+    -webkit-backdrop-filter: var(--blur-glass-strong);
+    border: 1px solid var(--border-glass-hover);
+    border-radius: var(--radius-lg);
+    max-width: 850px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    z-index: 1001;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+    animation: modalScaleUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalScaleUp {
+    from {
+        transform: scale(0.92) translateY(15px);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.5rem;
+    background: rgba(24, 37, 31, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass-hover);
+    color: var(--text-primary);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    z-index: 20;
+}
+
+.modal-close:hover {
+    background: var(--accent-details);
+    color: var(--color-deep-moss);
+    transform: rotate(90deg);
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    overflow: hidden;
+    background: rgba(18, 29, 24, 0.9);
+}
+
+.modal-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Transição suave em degradê da imagem para o texto */
+.modal-image-wrapper::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    background: linear-gradient(
+        to bottom, 
+        rgba(32, 47, 39, 0) 0%, 
+        rgba(32, 47, 39, 0.6) 50%, 
+        rgba(32, 47, 39, 0.98) 100%
+    );
+    pointer-events: none;
+}
+
+.modal-body {
+    position: relative;
+    margin-top: -30px; /* Sobrepõe levemente a imagem para reforçar a fusão do degradê */
+    padding: 0 var(--spacing-lg) var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+}
+
+.modal-tag {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--accent-details);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.modal-body h2 {
+    font-size: var(--font-size-xl);
+    font-weight: 300;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: 0.5px;
+}
+
+.modal-story-text {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: var(--spacing-md);
+    font-weight: 300;
+}
+
+.modal-details {
+    border-top: 1px solid var(--border-glass);
+    padding-top: var(--spacing-sm);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.detail-item strong {
+    color: var(--text-primary);
+    font-weight: 500;
+}
