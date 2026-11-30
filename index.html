@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meu Portfólio de Fotografia | Dark Moss</title>
-    
+
     <!-- Link para o arquivo CSS de estilos -->
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
     <!-- Fundo Atmosférico com Efeito Parallax Dinâmico -->
@@ -20,31 +22,82 @@
 
     <!-- Cabeçalho Principal -->
     <header>
-        <h1>Meu Portfólio</h1>
-        <p>Histórias contadas através das lentes</p>
+        <div class="header-container">
+            <h1>Dedey Visuals</h1>
+            <p>Histórias contadas através das lentes</p>
+            <nav class="main-nav">
+                <a href="#galeria" class="nav-link">Galeria</a>
+                <a href="#sobre" class="nav-link">Sobre</a>
+                <a href="https://www.instagram.com/dedey.visuals/" target="_blank" class="nav-link">Instagram</a>
+            </nav>
+        </div>
     </header>
 
     <!-- Conteúdo Principal -->
     <main>
-        <div id="gallery-grid" class="gallery-grid">
-            <p class="loading-text">Carregando fotografias...</p>
-        </div>
+        <section id="galeria" class="section-galeria">
+            <div id="gallery-grid" class="gallery-grid">
+                <p class="loading-text">Carregando fotografias...</p>
+            </div>
+        </section>
+
+        <!-- Seção Sobre Mim -->
+        <section id="sobre" class="section-sobre">
+            <div class="sobre-container glass-panel">
+                <div class="sobre-content">
+                    <div class="sobre-text">
+                        <span class="tag">A Visão Artística</span>
+                        <h2>Sobre o Fotógrafo</h2>
+                        <p>Dedey Visuals nasceu da vontade de congelar o tempo e contar histórias que as palavras muitas
+                            vezes não conseguem expressar. Especializado em capturar a beleza do cotidiano, foco em
+                            composições que exploram luz natural, geometria urbana e a essência crua dos momentos.</p>
+                        <p>Cada registro é um convite para desacelerar e observar o mundo com mais profundidade,
+                            transformando o ordinário em algo extraordinário através de uma visão autêntica e
+                            minimalista.</p>
+
+                        <div class="sobre-stats">
+                            <div class="stat-item">
+                                <span class="stat-value">6+</span>
+                                <span class="stat-label">Anos de Lentes</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">100%</span>
+                                <span class="stat-label">Autenticidade</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sobre-image">
+                        <div class="image-frame">
+                            <!-- Coloquei uma das suas fotos aqui como destaque do "Sobre" -->
+                            <img src="assets/images/1000036709-01 (2).jpg" alt="Destaque Artístico">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Modal de História (Aparece ao clicar em uma foto) -->
     <div id="story-modal" class="modal hidden">
         <div class="modal-overlay" id="modal-overlay"></div>
         <div class="modal-container">
-            <button class="modal-close" id="modal-close">&times;</button>
+            <!-- Camada de Fundo Dinâmico com a Foto Borrada (Estilo Apple Music/Spotify) -->
+            <div class="modal-dynamic-bg" id="modal-dynamic-bg"></div>
+
+            <button class="modal-close" id="modal-close" title="Fechar">&times;</button>
             <div class="modal-content">
                 <div class="modal-image-wrapper">
                     <img id="modal-img" src="" alt="">
+                    <!-- Botão de Tela Cheia na Imagem -->
+                    <button class="fullscreen-btn" id="fullscreen-btn" title="Ver em tela cheia">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <span id="modal-location" class="modal-tag"></span>
                     <h2 id="modal-title"></h2>
                     <p id="modal-story" class="modal-story-text"></p>
-                    
+
                     <div class="modal-details">
                         <div class="detail-item">
                             <strong>Câmera:</strong> <span id="modal-camera"></span>
@@ -58,7 +111,17 @@
         </div>
     </div>
 
+    <!-- Lightbox / Tela Cheia com Zoom de Bolha -->
+    <div id="lightbox-modal" class="lightbox-hidden">
+        <button class="lightbox-back" id="lightbox-back" title="Voltar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span>Voltar</span>
+        </button>
+        <img id="lightbox-img" src="" alt="Tela Cheia">
+    </div>
+
     <!-- Script Principal -->
     <script src="js/main.js"></script>
 </body>
+
 </html>
