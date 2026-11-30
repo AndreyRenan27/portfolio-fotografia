@@ -191,20 +191,73 @@ header {
     border-bottom: 1px solid var(--border-glass);
 }
 
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
 header h1 {
     font-size: var(--font-size-xl);
     color: var(--text-primary);
     letter-spacing: 3px;
     font-weight: 300;
     margin-bottom: var(--spacing-xs);
+    animation: titleReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Animação de entrada suave e discreta para o título */
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
 }
 
 header p {
     color: var(--text-secondary);
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-weight: 300;
-    letter-spacing: 1px;
-    opacity:0.50;
+    letter-spacing: 2px;
+    opacity: 0.6;
+    margin-bottom: var(--spacing-md);
+}
+
+.main-nav {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+/* Botões de navegação clean, elegantes e na paleta Dark Moss */
+.nav-link {
+    display: inline-block;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 500;
+    padding: 10px 24px;
+    border: 1px solid var(--border-glass-hover);
+    border-radius: 30px;
+    background: rgba(24, 37, 31, 0.45);
+    backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+}
+
+.nav-link:hover {
+    color: var(--color-deep-moss);
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
 
 /* --------------------------------------------------------------------------
