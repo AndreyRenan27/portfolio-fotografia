@@ -48,7 +48,9 @@ async function carregarFotografias() {
         fotos.forEach(foto => {
             const cardHTML = `
                 <article class="photo-card" data-id="${foto.id}">
-                    <img src="${foto.imagem}" alt="${foto.titulo}">
+                    <div class="card-image-wrapper">
+                        <img src="${foto.imagem}" alt="${foto.titulo}">
+                    </div>
                     <div class="photo-info">
                         <h2 class="photo-title">${foto.titulo}</h2>
                         <p class="photo-caption">${foto.legenda}</p>
@@ -72,18 +74,17 @@ async function carregarFotografias() {
 
 // 2. Adicionar interatividade de clique para abrir o Storytelling
 function adicionarEventosCards(fotos) {
-    const cards = document.querySelectorAll('.photo-card');
-    
-    cards.forEach(card => {
-        card.addEventListener('click', () => {
-            const fotoId = card.getAttribute('data-id');
-            // Encontra no array a foto correspondente ao ID clicado
-            const fotoSelecionada = fotos.find(f => f.id === fotoId);
+    const container = document.getElementById('gallery-grid');
+    // Usamos Event Delegation no container da galeria para garantir cliques perfeitos
+    container.addEventListener('click', (e) => {
+        const card = e.target.closest('.photo-card');
+        if (!card) return;
+        const fotoId = card.getAttribute('data-id');
+        const fotoSelecionada = fotos.find(f => f.id === fotoId);
 
-            if (fotoSelecionada) {
-                abrirModal(fotoSelecionada);
-            }
-        });
+        if (fotoSelecionada) {
+            abrirModal(fotoSelecionada);
+        }
     });
 }
 
@@ -92,6 +93,9 @@ function configurarModal() {
     const modal = document.getElementById('story-modal');
     const btnClose = document.getElementById('modal-close');
     const overlay = document.getElementById('modal-overlay');
+    const btnFullscreen = document.getElementById('fullscreen-btn');
+    const lightbox = document.getElementById('lightbox-modal');
+    const btnBack = document.getElementById('lightbox-back');
 
     // Fechar ao clicar no X
     btnClose.addEventListener('click', fecharModal);
@@ -102,13 +106,37 @@ function configurarModal() {
     // Fechar ao apertar a tecla ESC do teclado
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            fecharModal();
+            if (lightbox.classList.contains('active')) {
+                lightbox.classList.remove('active');
+                // Volta para o modal (mantendo a foto)
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                fecharModal();
+            }
         }
+    });
+
+    // Abrir Lightbox / Tela Cheia
+    btnFullscreen.addEventListener('click', () => {
+        const img = document.getElementById('modal-img');
+        const lbImg = document.getElementById('lightbox-img');
+        lbImg.src = img.src;
+        lightbox.classList.add('active');
+    });
+
+    // Fechar Lightbox
+    btnBack.addEventListener('click', () => {
+        lightbox.classList.remove('active');
+        // Volta para o modal (mantendo a foto)
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
     });
 }
 
 function abrirModal(foto) {
     const modal = document.getElementById('story-modal');
+    const dynamicBg = document.getElementById('modal-dynamic-bg');
     
     // Preenche os elementos do modal com os dados da foto
     document.getElementById('modal-img').src = foto.imagem;
@@ -118,6 +146,11 @@ function abrirModal(foto) {
     document.getElementById('modal-location').textContent = foto.localizacao || 'Local desconhecido';
     document.getElementById('modal-camera').textContent = foto.camera || 'Não informada';
     document.getElementById('modal-date').textContent = foto.data || '';
+
+    // Aplica a foto borrada no fundo dinâmico do modal
+    if (dynamicBg) {
+        dynamicBg.style.backgroundImage = `url('${foto.imagem}')`;
+    }
 
     // Mostra o modal retirando a classe .hidden
     modal.classList.remove('hidden');
