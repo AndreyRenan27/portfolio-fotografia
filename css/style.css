@@ -184,11 +184,18 @@ body {
    -------------------------------------------------------------------------- */
 header {
     text-align: center;
-    padding: var(--spacing-xl) var(--spacing-sm) var(--spacing-lg);
-    background: var(--bg-surface);
-    backdrop-filter: var(--blur-glass-strong);
-    -webkit-backdrop-filter: var(--blur-glass-strong);
-    border-bottom: 1px solid var(--border-glass);
+    padding: var(--spacing-xl) var(--spacing-sm) var(--spacing-xl);
+    /* Substituído fundo sólido por um degradê suave para evitar o "corte" */
+    background: linear-gradient(
+        to bottom, 
+        rgba(24, 37, 31, 0.95) 0%, 
+        rgba(24, 37, 31, 0.8) 60%, 
+        transparent 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    position: relative;
+    z-index: 10;
 }
 
 .header-container {
