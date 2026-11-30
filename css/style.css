@@ -32,7 +32,8 @@
     --accent-details: var(--color-muted-sage);
 
     /* Tipografia */
-    --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-title: 'Vollkorn', Georgia, serif;
+    --font-main: 'Plus Jakarta Sans', sans-serif;
     --font-size-sm: 0.95rem;       /* ~15px */
     --font-size-base: 1rem;        /* 16px */
     --font-size-md: 1.25rem;       /* 20px */
@@ -204,10 +205,11 @@ header {
 }
 
 header h1 {
+    font-family: var(--font-title);
     font-size: var(--font-size-xl);
     color: var(--text-primary);
-    letter-spacing: 3px;
-    font-weight: 300;
+    letter-spacing: 1px;
+    font-weight: 700;
     margin-bottom: var(--spacing-xs);
     animation: titleReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -418,8 +420,9 @@ main {
 }
 
 .sobre-text h2 {
+    font-family: var(--font-title);
     font-size: var(--font-size-xl);
-    font-weight: 300;
+    font-weight: 600;
     margin-bottom: var(--spacing-md);
     color: var(--text-primary);
 }
@@ -664,8 +667,9 @@ main {
 }
 
 .modal-body h2 {
+    font-family: var(--font-title);
     font-size: var(--font-size-lg);
-    font-weight: 400;
+    font-weight: 600;
     color: var(--text-primary);
     margin-bottom: var(--spacing-sm);
     letter-spacing: 0.5px;
